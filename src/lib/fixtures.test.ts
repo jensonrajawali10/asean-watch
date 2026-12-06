@@ -351,8 +351,8 @@ describe('replay over the real last 7 days', () => {
 
 describe('snapshot metadata', () => {
   it('records every source with its URL, retrieval time and attribution', () => {
+    // Suomi NPP ('firms-viirs-snpp') is gone since NASA FIRMS stopped producing it on 2 Nov 2026.
     expect(fx.snapshot.sources.map((s) => s.id)).toEqual([
-      'firms-viirs-snpp',
       'firms-viirs-noaa20',
       'firms-viirs-noaa21',
       'firms-modis',

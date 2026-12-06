@@ -138,7 +138,9 @@ describe('FireCard', () => {
   });
 
   it('adds the MODELLED smoke heading when a 925 hPa wind grid is given and the cluster is inside it', () => {
-    const inside = snap.clusters24h.find((c) => c.lat > -6 && c.lat < 8 && c.lon > 95 && c.lon < 120);
+    // Any real cluster inside the wind grid: in the December wet season the 24 h top 15 can all lie outside it
+    // (Papua), so the 7-day clusters are searched too.
+    const inside = [...snap.clusters24h, ...snap.clusters7d].find((c) => c.lat > -6 && c.lat < 8 && c.lon > 95 && c.lon < 120);
     expect(inside).toBeTruthy();
     const html = render({ kind: 'fire-cluster', cluster: inside! }, true);
     expect(html).toContain('MODELLED');

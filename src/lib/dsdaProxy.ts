@@ -1,11 +1,11 @@
 // Server side of GET /api/dsda (bundled into api/_lib/dsda-core.js by scripts/build-api.mjs).
 // Jakarta DSDA's Posko Banjir floodgate XML, fetched server-side so a broken DSDA certificate never
-// reaches the visitor's console as net::ERR_CERT_AUTHORITY_INVALID. Since about 8 Oct 2026 the host
-// has presented a certificate signed by its own Fortinet firewall, which neither browsers nor Node
-// trust. TLS verification stays ON: we never relay data we cannot authenticate. While the
-// certificate is untrusted, the answer is a 200 { available: false, reason, message } that the
-// client shows as "Live feed unavailable (…)" beside the bundled HISTORICAL snapshot. Once DSDA fixes
-// the certificate the live feed comes back on its own.
+// reaches the visitor's console as net::ERR_CERT_AUTHORITY_INVALID. Since about 8 Oct 2026 some
+// networks get a certificate signed by a Fortinet firewall in front of the host, which neither browsers
+// nor Node trust; from Vercel the certificate verifies (checked 6 Dec 2026). TLS verification stays ON:
+// we never relay data we cannot authenticate. When the certificate is untrusted, the answer is a 200
+// { available: false, reason, message } that the client shows as "Live feed unavailable (…)" beside the
+// bundled HISTORICAL snapshot; once it verifies again the live feed comes back on its own.
 // Only the fixed URL below is ever fetched; the client sends no parameters (any query string is
 // refused). Same-site requests only, a per-IP rate limit and short CDN caching.
 import { DSDA_REASON_TEXT, DSDA_XML_URL, type DsdaPayload, type DsdaUnavailableReason } from './dsdaRelay';

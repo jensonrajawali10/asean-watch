@@ -39,7 +39,9 @@ describe('neighbourhood search', () => {
     const cells = MEKONG.map((c) => ({ lat: c.latitude, lon: c.longitude, time: c.daily.time, q: c.daily.river_discharge }));
     const best = pickBestCell(cells, 11.55, 104.92)!;
     const means = cells.map((c) => c.q.reduce((a: number, b) => a + (b ?? 0), 0) / c.q.length);
-    expect(Math.max(...means)).toBeGreaterThan(10000); // the Mekong mainstream
+    // The Mekong mainstream: thousands of m³/s even in the dry season (about 6,100 in the 2026-12-06 refresh;
+    // over 10,000 in the October one), far above the smaller channels around it.
+    expect(Math.max(...means)).toBeGreaterThan(3000);
     expect(best.q.reduce((a: number, b) => a + (b ?? 0), 0) / best.q.length).toBe(Math.max(...means));
   });
 });

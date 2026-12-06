@@ -21,9 +21,10 @@
 //   https://poskobanjir.dsdadki.web.id/ renders every value as `value / 10 + " cm"` (thresholds and
 //   water level, e.g. label_siaga1 " > " + vSiaga1 / 10 + " cm (BAHAYA)"), and Katulampa's 2000/1500/800
 //   match its published 200/150/80 cm Siaga levels. We show cm, as DSDA does. Read through the
-//   same-origin relay /api/dsda (src/lib/dsdaProxy.ts): since about 8 Oct 2026 the host presents a
-//   certificate signed by its own Fortinet firewall, which browsers reject (ERR_CERT_AUTHORITY_INVALID).
-//   The relay keeps TLS verification on, so until DSDA fixes it the HISTORICAL snapshot is shown.
+//   same-origin relay /api/dsda (src/lib/dsdaProxy.ts): since about 8 Oct 2026 some networks get a
+//   certificate signed by a Fortinet firewall in front of the host, which browsers reject
+//   (ERR_CERT_AUTHORITY_INVALID). The relay keeps TLS verification on; from Vercel the certificate
+//   verifies (checked 6 Dec 2026), and when it does not, the HISTORICAL snapshot is shown with the reason.
 // - data.gov.sg PUB flood alerts (shares the NEA data.gov.sg rate-limit backoff).
 import snapshotJson from '../../data/warnings-snapshot.json';
 import type { OfficialWarning, OfficialWarningArea, TsunamiObservation, WarningFeedStatus, WarningHazard } from '../types';

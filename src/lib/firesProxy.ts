@@ -2,7 +2,7 @@
 // exists: src/lib/firesRelay.ts.
 //
 // The relay takes no parameters. It runs the same builder as scripts/refresh-fires.mjs
-// (scripts/lib/firesBuild.mjs) on the four fixed FIRMS South East Asia 7-day CSVs, carrying the
+// (scripts/lib/firesBuild.mjs) on the fixed FIRMS South East Asia 7-day CSVs, carrying the
 // complete-day history forward from the bundled data/fires-snapshot.json. Caching, fallback and the
 // request checks are the shared cached-build relay (src/lib/buildRelay.ts): FIRMS files gain a pass every
 // few hours, so a build is kept for FIRES_TTL_MS.
@@ -22,7 +22,7 @@ const HOUR_MS = 60 * MINUTE_MS;
 export const FIRES_TTL_MS = 3 * HOUR_MS;
 export const FIRES_STALE_MAX_MS = 24 * HOUR_MS;
 export const FIRES_RETRY_MS = 10 * MINUTE_MS;
-/** Whole budget for the four downloads; the Vercel function allows 60 s (vercel.json). */
+/** Whole budget for the downloads; the Vercel function allows 60 s (vercel.json). */
 export const FIRES_UPSTREAM_TIMEOUT_MS = 45 * 1000;
 export const FIRES_RATE_LIMIT_MAX = 20;
 export const FIRES_RATE_LIMIT_WINDOW_MS = MINUTE_MS;

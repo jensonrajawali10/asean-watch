@@ -3,7 +3,7 @@
 // Run: npm run refresh:data   (or: node scripts/refresh-data.mjs)
 //
 // Sources (all open, no key):
-//   NASA FIRMS 7-day South East Asia CSVs: VIIRS 375 m (Suomi NPP, NOAA-20, NOAA-21) and MODIS C6.1.
+//   NASA FIRMS 7-day South East Asia CSVs: VIIRS 375 m (NOAA-20, NOAA-21) and MODIS C6.1 (Suomi NPP stopped 2 Nov 2026).
 //     About 8 MB each, so they are streamed and filtered line by line, never held whole.
 //   USGS FDSN event query (GeoJSON) for one box around every watch area.
 //   BMKG earthquake lists: Data Terbuka gempaterkini.json (latest 15 M 5.0+) and gempadirasakan.json
@@ -18,7 +18,7 @@
 //
 // Writes data/real/firms.json, data/real/quakes.json, data/real/meta.json and the scenarioWindow of
 // every watch in data/watches.json. All or nothing: if any download or parse fails, nothing is
-// written, the previous snapshot stays in place, and the script exits with code 1. The four files are
+// written, the previous snapshot stays in place, and the script exits with code 1. The files are
 // written through scripts/lib/atomicWrite.mjs (temp files, backups, renames): if a rename fails
 // part-way, the files already replaced are restored from their backups, and the script says so, or
 // says exactly which backups to restore by hand if that also fails.

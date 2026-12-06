@@ -6,6 +6,8 @@ Times are UTC. All links below were checked on 13 October 2026 between 07:10 and
 
 ## Current snapshot
 
+This table records the 13 October 2026 capture; later refreshes are described in `data/real/meta.json`. From the 6 December 2026 refresh, Suomi NPP is no longer read: NASA FIRMS stopped producing its active-fire data on 2 November 2026 ([NASA's notice](https://www.earthdata.nasa.gov/news/blog/transitioning-from-s-npp-viirs-omps-what-nasa-firms-users-need-know)), and NOAA-20 and NOAA-21 carry the same 375 m VIIRS sensor.
+
 | | |
 |---|---|
 | Retrieved | **2026-10-13T07:26:44Z** (`data/real/meta.json` `retrievedAt`) |

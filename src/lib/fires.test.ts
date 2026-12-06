@@ -214,12 +214,15 @@ describe('parseFireSnapshot', () => {
 });
 
 describe('the bundled snapshot', () => {
-  it('parses, covers four FIRMS sensors and carries the FIRMS acknowledgement', () => {
+  it('parses, covers the current FIRMS sensors, names the retired one and carries the FIRMS acknowledgement', () => {
     const s = loadFireSnapshot();
     expect(s).not.toBeNull();
     if (!s) return;
     expect(s.gridPeriods).toHaveLength(FIRE_PERIODS);
-    expect(s.sources.filter((x) => x.sensor).map((x) => x.sensor).sort()).toEqual(['modis', 'noaa20', 'noaa21', 'snpp']);
+    expect(s.sources.filter((x) => x.sensor).map((x) => x.sensor).sort()).toEqual(['modis', 'noaa20', 'noaa21']);
+    // NASA FIRMS stopped Suomi NPP on 2 Nov 2026: named as retired, never shown as a sensor that saw nothing.
+    expect(s.retiredSensors).toEqual([expect.objectContaining({ sensor: 'snpp', since: '2026-11-02' })]);
+    expect(s.retiredSensors[0].url).toMatch(/^https:\/\/www\.earthdata\.nasa\.gov\//);
     expect(s.attribution).toContain("We acknowledge the use of data and/or imagery from NASA's Fire Information for Resource Management System");
     expect(Date.parse(s.reference)).toBeLessThanOrEqual(Date.parse(s.retrievedAt));
     for (const c of s.clusters24h) expect(c.last24h.count).toBeGreaterThan(0);

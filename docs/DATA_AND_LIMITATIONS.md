@@ -32,7 +32,7 @@ USGS identifies four principal types of satellite observation for volcanoes: def
 
 | Signal | Candidate source | This build |
 |---|---|---|
-| Thermal anomaly | NASA FIRMS VIIRS 375 m (Suomi NPP, NOAA-20, NOAA-21) and MODIS 1 km [6] | **Used.** 7-day South East Asia CSVs, filtered to the watch areas. |
+| Thermal anomaly | NASA FIRMS VIIRS 375 m (NOAA-20, NOAA-21; Suomi NPP until NASA stopped it on 2 Nov 2026) and MODIS 1 km [6] | **Used.** 7-day South East Asia CSVs, filtered to the watch areas. |
 | Earthquakes (category `seismic`) | USGS ComCat; BMKG Data Terbuka and InaTEWS lists | **Used.** No event fell within range of any watch area in the current snapshot. |
 | Volcanic gas (SO2) | Sentinel-5P [5] | **Not shown.** There is no open, keyless numeric feed; Copernicus downloads need an account and NetCDF processing. Each volcano links to MOUNTS (independent research, not official). It is never filled with modelled values. |
 | Ground deformation | Sentinel-1 radar and InSAR [2][3] | **Not shown.** MOUNTS link only. |
@@ -171,7 +171,12 @@ Issuers' cadence pages:
 - **Optical and radar caveats.** Optical and thermal views are lost under cloud. Radar works through cloud and at night [2], and InSAR measures change between acquisitions but can contain atmospheric artefacts [3]. Revisit time, resolution and product latency differ between satellites.
 - **The snapshot ages.** Satellite and earthquake data are only as fresh as the last refresh, and nothing refreshes automatically. The header shows the time.
 - **Official items can be stale or incomplete.** Live feeds can fail, change format or tighten browser access without notice. GeoNet's alert level carries no timestamp. The MAGMA levels are a copy from 13 October 2026. PHIVOLCS, PTWC and Malaysian and Philippine flood feeds are not relayed: they have no browser-callable feed, or need a proxy.
-- **Jakarta DSDA is HISTORICAL for now.** Since about 8 October 2026, `poskobanjir.dsdadki.web.id` has presented a certificate signed by its own Fortinet firewall, which browsers and Node reject. The app reads DSDA through its own relay (`/api/dsda`) with TLS verification left on, so it shows the bundled snapshot with the reason until DSDA fixes the certificate. We never relay data we cannot authenticate.
+- **Jakarta DSDA depends on the network path.**
+  - Since about 8 October 2026, some connections to `poskobanjir.dsdadki.web.id` get a certificate signed by a Fortinet firewall, which browsers and Node reject. A connection in Indonesia still got it on 6 December 2026; that certificate had been renewed on 3 December.
+  - The app reads DSDA only through its own relay (`/api/dsda`), with TLS verification on. From Vercel's servers the certificate verifies (checked 6 December 2026), so visitors get live floodgate readings.
+  - If the relay cannot verify the certificate, the app shows the bundled snapshot with the reason.
+  - The snapshot script runs on a developer's machine, so the bundled DSDA copy can be older than the others.
+  - We never relay data we cannot authenticate.
 - **Units and terms are inferred in places.** DSDA publishes millimetres, which the app shows as centimetres, as DSDA's own page does. ThaiWater, DSDA and Smithsonian GVP terms pages were not found, or blocked scripted access.
 - **Languages.** BMKG and MAGMA text is Indonesian, and JMA volcano levels are Japanese. They are shown as issued, with fixed glosses, never machine-translated.
 - **Illustrative rules.** The watch rules ignore trend, signal strength and source reliability, and they carry no uncertainty model.
