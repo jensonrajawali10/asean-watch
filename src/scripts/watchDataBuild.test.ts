@@ -30,7 +30,6 @@ const N20: Hotspot[] = [
   ...Array.from({ length: 15 }, (_, i) => ({ lat: -3 + i * 0.01, lon: 113.5, time: i < 8 ? '0512' : '1752', sat: 'N20', conf: i < 2 ? 'low' : 'nominal', frp: i + 1 })),
   { lat: -2.01, lon: 114, time: '0512', sat: 'N20', conf: 'high', frp: 0.5 },
 ];
-const SNPP: Hotspot[] = Array.from({ length: 3 }, (_, i) => ({ lat: -3 + i * 0.01, lon: 113.6, time: '0610', sat: 'N', conf: 'nominal', frp: 2 }));
 const MODIS: Hotspot[] = [{ lat: -2.9, lon: 113.7, time: '0230', sat: 'T', conf: 80, frp: 9 }];
 /** Far from every watch area: read, not kept (an empty FIRMS file is refused). */
 const N21: Hotspot[] = [{ lat: 15, lon: 100, time: '0600', sat: 'N21', conf: 'nominal', frp: 3 }];
@@ -42,10 +41,14 @@ const bmkgList = (date: string) => ({
   Infogempa: { gempa: [{ DateTime: date, Coordinates: '-10.0,120.0', Magnitude: '5.1', Kedalaman: '10 km', Wilayah: 'Laut Sawu' }] },
 });
 
+/** Every URL the builder asked for (Suomi NPP, retired by NASA on 2 Nov 2026, must not be among them). */
+const requested: string[] = [];
 const fetchStub = (async (input: string | URL) => {
   const url = String(input);
+  requested.push(url);
+  // NASA's retired Suomi NPP file now holds only its header; the builder must not depend on it.
   const body = url.includes('SUOMI_VIIRS')
-    ? csv(VIIRS_HEAD, SNPP)
+    ? csv(VIIRS_HEAD, [])
     : url.includes('J1_VIIRS')
       ? csv(VIIRS_HEAD, N20)
       : url.includes('J2_VIIRS')
@@ -88,8 +91,17 @@ describe('buildWatchData: haze boxes in a heavy fire season', () => {
       },
     ]);
     // Under the limit nothing is dropped and no total is written.
-    expect(firms.rows.filter((r) => r.satellite === 'N')).toHaveLength(3);
     expect(firms.rows.filter((r) => r.satellite === 'T')).toHaveLength(1);
+    expect(firms.rows.filter((r) => r.satellite === 'N')).toHaveLength(0);
+  });
+
+  it('does not ask for the retired Suomi NPP file, so its empty file cannot stop the build', async () => {
+    requested.length = 0;
+    const built = await build();
+    expect(requested.some((u) => u.includes('SUOMI_VIIRS'))).toBe(false);
+    expect(requested.filter((u) => u.includes('firms.modaps')).length).toBe(3);
+    const ids = (built.meta.sources as { id: string }[]).map((s) => s.id).filter((id) => id.startsWith('firms-'));
+    expect(ids).toEqual(['firms-viirs-noaa20', 'firms-viirs-noaa21', 'firms-modis']);
   });
 
   it('writes the totals into firms.json, reports kept and counted-only rows per file, and stays in budget', async () => {
@@ -98,7 +110,7 @@ describe('buildWatchData: haze boxes in a heavy fire season', () => {
     expect(built.firms.about).toContain('hazeDayTotals');
     const sources = built.meta.sources as { id: string; rowsKept: number; rowsCountedNotKept?: number }[];
     expect(sources.find((s) => s.id === 'firms-viirs-noaa20')).toMatchObject({ rowsKept: 11, rowsCountedNotKept: 5 });
-    expect(sources.find((s) => s.id === 'firms-viirs-snpp')).toMatchObject({ rowsKept: 3, rowsCountedNotKept: 0 });
+    expect(sources.find((s) => s.id === 'firms-modis')).toMatchObject({ rowsKept: 1, rowsCountedNotKept: 0 });
     expect(built.meta.collection).toMatchObject({ hazeKeepPerSatelliteDay: 10 });
     expect(built.snapshotBytes).toBeLessThan(300 * 1024);
   });

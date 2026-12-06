@@ -3,7 +3,7 @@
 // over the whole FIRMS "South East Asia" region (about 12°S to 31°N, 88°E to 160°E). Plain Node 22+, no
 // dependencies. Run: npm run refresh:fires   (or: node scripts/refresh-fires.mjs)
 //
-// Source: the four NASA FIRMS 7-day South East Asia CSVs (open, no key): VIIRS 375 m on Suomi NPP, NOAA-20
+// Source: the NASA FIRMS 7-day South East Asia CSVs (open, no key; Suomi NPP retired by NASA on 2 Nov 2026): VIIRS 375 m on NOAA-20
 // and NOAA-21, and MODIS C6.1 (Terra and Aqua). About 8 MB each, streamed line by line, never held whole.
 // Kept: confident detections only (VIIRS confidence nominal or high; MODIS confidence 50 or more, the
 // same thresholds as src/lib/watchRules.ts).

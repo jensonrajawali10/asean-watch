@@ -35,14 +35,11 @@ const FIRMS_BASE = 'https://firms.modaps.eosdis.nasa.gov/data/active_fire';
 const VIIRS_PRODUCT_URL = 'https://www.earthdata.nasa.gov/data/instruments/viirs/viirs-i-band-375-m-active-fire-data';
 const MODIS_PRODUCT_URL = 'https://www.earthdata.nasa.gov/data/tools/firms/active-fire-data-attributes-modis-viirs';
 
+// Suomi NPP ('viirs-snpp') is no longer fetched: NASA FIRMS stopped producing its active-fire data on
+// 2 November 2026 and its 7-day file holds only its header
+// (https://www.earthdata.nasa.gov/news/blog/transitioning-from-s-npp-viirs-omps-what-nasa-firms-users-need-know).
+// Older records from it keep their file key and satellite code (N).
 const FIRMS_FILES = [
-  {
-    key: 'viirs-snpp',
-    name: 'NASA FIRMS VIIRS 375 m NRT (Suomi NPP), South East Asia, last 7 days (CSV)',
-    url: `${FIRMS_BASE}/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_SouthEast_Asia_7d.csv`,
-    productUrl: VIIRS_PRODUCT_URL,
-    brightColumn: 'bright_ti4',
-  },
   {
     key: 'viirs-noaa20',
     name: 'NASA FIRMS VIIRS 375 m NRT (NOAA-20), South East Asia, last 7 days (CSV)',

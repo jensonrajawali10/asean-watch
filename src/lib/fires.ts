@@ -10,7 +10,7 @@
 // - No detections is never "no fires": cloud, smoke and the time between passes hide fires.
 // - Every figure can be traced to the FIRMS files listed in `sources`, with the FIRMS acknowledgement.
 //
-// Periods: index 0 is the 24 h before the snapshot's reference time (the latest moment all four sensors
+// Periods: index 0 is the 24 h before the snapshot's reference time (the latest moment all current sensors
 // had delivered), index 6 the 24 h ending 144 h before it. Rolling 24-hour periods, not UTC days, so the
 // last 24 h always hold a full day of satellite passes. Week-over-week uses complete UTC days from the
 // snapshot's carried-forward history.
@@ -59,7 +59,7 @@ export const NO_DETECTION_NOTE =
   'No confident detections does not mean no fire: cloud, thick smoke and the hours between satellite passes hide fires.';
 
 export const SUMMED_FRP_NOTE =
-  'Summed FRP adds every confident detection from every sensor and pass, so one fire seen by four sensors counts four ' +
+  'Summed FRP adds every confident detection from every sensor and pass, so one fire seen by three sensors counts three ' +
   'times. Use it to compare places and days, not as a physical total.';
 
 // ---------------------------------------------------------------------------
@@ -197,6 +197,15 @@ export interface FireHistoryDay {
   regions: Readonly<Record<string, readonly [number, number]>>;
 }
 
+/** A sensor NASA FIRMS no longer publishes (its slot stays in FIRE_SENSORS for older data). */
+export interface FireRetiredSensor {
+  sensor: FireSensor;
+  /** The date it stopped, YYYY-MM-DD. */
+  since: string;
+  note: string;
+  url: string;
+}
+
 export interface FireSnapshot {
   schema: 1;
   retrievedAt: string;
@@ -207,6 +216,8 @@ export interface FireSnapshot {
   coverageStart: string;
   latestDetection: string;
   laggingSensors: readonly FireSensor[];
+  /** Sensors no longer published, with when and why; empty for snapshots written before the field existed. */
+  retiredSensors: readonly FireRetiredSensor[];
   filters: { viirs: string; modis: string };
   method: Readonly<Record<string, string>>;
   frame: FireGridFrame;
@@ -378,6 +389,16 @@ function parseSource(x: unknown): FireSourceInfo | null {
   return s;
 }
 
+/** Retired sensors as the snapshot names them; anything malformed is dropped (the field is informational). */
+function parseRetired(x: unknown): FireRetiredSensor[] {
+  if (!Array.isArray(x)) return [];
+  return x.flatMap((r) =>
+    isRec(r) && (FIRE_SENSORS as readonly unknown[]).includes(r.sensor) && isStr(r.since) && isStr(r.note) && isStr(r.url)
+      ? [{ sensor: r.sensor as FireSensor, since: r.since, note: r.note, url: r.url }]
+      : [],
+  );
+}
+
 /** Validate a stored snapshot. Returns null on any structural problem: never a partial snapshot. */
 export function parseFireSnapshot(raw: unknown): FireSnapshot | null {
   if (!isRec(raw) || raw.schema !== 1) return null;
@@ -417,6 +438,7 @@ export function parseFireSnapshot(raw: unknown): FireSnapshot | null {
     coverageStart,
     latestDetection,
     laggingSensors: Array.isArray(raw.laggingSensors) ? (raw.laggingSensors.filter((s) => (FIRE_SENSORS as readonly unknown[]).includes(s)) as FireSensor[]) : [],
+    retiredSensors: parseRetired(raw.retiredSensors),
     filters: {
       viirs: isStr(filters.viirs) ? filters.viirs : 'confidence nominal or high',
       modis: isStr(filters.modis) ? filters.modis : 'confidence 50 or more',

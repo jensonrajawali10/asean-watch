@@ -216,7 +216,8 @@ export function FiresSection(props: FiresSectionProps) {
       }
       lede={
         <>
-          Active-fire detections from NASA FIRMS (VIIRS on Suomi NPP, NOAA-20 and NOAA-21, and MODIS), summed by country,
+          Active-fire detections from NASA FIRMS (VIIRS on NOAA-20 and NOAA-21, and MODIS; Suomi NPP until NASA retired it on 2 November
+          2026), summed by country,
           province and cluster in the style of Copernicus Fire Emissions Watch. Figures are hotspot counts and fire radiative
           power (FRP), a proxy for fire intensity, not emissions; for emissions see{' '}
           <ExtLink href={FIRE_LINKS.fireEmissionsWatch}>Fire Emissions Watch</ExtLink>. {s.origin === 'live' ? 'Fetched' : 'Snapshot retrieved'} {formatFireTime(s.retrievedAt)}.
@@ -395,23 +396,30 @@ export function FiresSection(props: FiresSectionProps) {
           <tbody>
             {mix24.map((m, i) => {
               const src = s.sources.find((x) => x.sensor === m.sensor);
+              const retired = s.retiredSensors.find((r) => r.sensor === m.sensor);
               return (
                 <tr key={m.sensor}>
                   <th scope="row">
                     {m.label}
                     {s.laggingSensors.includes(m.sensor) && <span className="an-tag">LAGGING</span>}
+                    {retired && <span className="an-tag">RETIRED</span>}
                   </th>
                   <td className="an-num">{formatCount(m.count)}</td>
                   <td className="an-num">{`${Math.round(m.share * 100)}%`}</td>
                   <td className="an-num">{formatCount(mix7[i].count)}</td>
                   <td className="an-num">{`${Math.round(mix7[i].share * 100)}%`}</td>
-                  <td>{src?.lastModified ? formatFireTime(src.lastModified) : 'n/a'}</td>
+                  <td>{retired ? `Not published since ${retired.since}` : src?.lastModified ? formatFireTime(src.lastModified) : 'n/a'}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      {s.retiredSensors.map((r) => (
+        <p key={r.sensor} className="an-note">
+          {r.note} <ExtLink href={r.url}>NASA's notice</ExtLink>
+        </p>
+      ))}
 
       <AnalystSubhead>Methods and caveats</AnalystSubhead>
       <ul className="fires-methods">
@@ -424,7 +432,7 @@ export function FiresSection(props: FiresSectionProps) {
         <li>
           <strong>Overpass timing.</strong> Satellites see a fire only when they pass, a few times a day. A fire that flares and dies
           between passes is missed, and counts swing with which passes fall in a period. Periods are rolling 24 h windows counted back
-          from {ref}, the latest time all four sensors had delivered data (FIRMS near-real-time files arrive up to about 3 h after each
+          from {ref}, the latest time all current sensors had delivered data (FIRMS near-real-time files arrive up to about 3 h after each
           pass), so each period holds the same passes. The oldest period starts before the files' coverage ({formatFireTime(s.coverageStart)})
           and may miss the tail of one night pass.
         </li>

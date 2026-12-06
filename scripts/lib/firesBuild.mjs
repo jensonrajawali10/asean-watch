@@ -42,14 +42,20 @@ const MODIS_PRODUCT_URL = 'https://www.earthdata.nasa.gov/data/tools/firms/activ
 
 /** Sensor order is fixed: index i is bit (1 << i) of the cell sensor mask and slot i of every sensor array. */
 const SENSORS = ['snpp', 'noaa20', 'noaa21', 'modis'];
-const FIRMS_FILES = [
+/**
+ * Sensors NASA FIRMS no longer publishes. Their slot stays in SENSORS, so older snapshots and cell masks keep
+ * their meaning; they are not downloaded, and the snapshot names them so the app says "retired" rather than
+ * showing a sensor with no detections. Suomi NPP: its 7-day file has held only its header since mid-November.
+ */
+export const RETIRED_SENSORS = [
   {
     sensor: 'snpp',
-    name: 'NASA FIRMS VIIRS 375 m NRT (Suomi NPP), South East Asia, last 7 days (CSV)',
-    url: `${FIRMS_BASE}/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_SouthEast_Asia_7d.csv`,
-    productUrl: VIIRS_PRODUCT_URL,
-    kind: 'viirs',
+    since: '2026-11-02',
+    note: 'NASA FIRMS stopped producing Suomi NPP active-fire data on 2 November 2026. NOAA-20 and NOAA-21 carry the same 375 m VIIRS sensor.',
+    url: 'https://www.earthdata.nasa.gov/news/blog/transitioning-from-s-npp-viirs-omps-what-nasa-firms-users-need-know',
   },
+];
+const FIRMS_FILES = [
   {
     sensor: 'noaa20',
     name: 'NASA FIRMS VIIRS 375 m NRT (NOAA-20), South East Asia, last 7 days (CSV)',
@@ -738,7 +744,7 @@ function serialise(obj) {
 // ---------------------------------------------------------------------------
 
 /**
- * Downloads the four FIRMS files and builds the snapshot. Returns the serialised JSON text plus a few
+ * Downloads the FIRMS files and builds the snapshot. Returns the serialised JSON text plus a few
  * figures for logging. Throws (and builds nothing) if any download or parse fails or the size budget is
  * exceeded. `region` and `adminLookup` are the parsed data/region.geojson and data/fire-admin-lookup.json;
  * `previous` is the earlier snapshot (parsed), whose complete-day history is carried forward.
@@ -843,8 +849,8 @@ export async function buildFireSnapshot({
     },
   };
 
-  log('Downloading the four FIRMS South East Asia 7-day CSVs...');
-  // The four downloads run concurrently; each is parsed line by line as it streams (only confident rows are kept).
+  log(`Downloading the ${FIRMS_FILES.length} FIRMS South East Asia 7-day CSVs...`);
+  // The downloads run concurrently; each is parsed line by line as it streams (only confident rows are kept).
   const results = await Promise.all(FIRMS_FILES.map((f) => fetchFirms(f, ctx)));
 
   const latestMs = Math.max(...results.map((r) => r.latestMs));
@@ -862,7 +868,7 @@ export async function buildFireSnapshot({
   ctx.rows.length = 0;
   log(`Reference time ${reference} (latest time all current sensors have delivered); periods back to ${isoSeconds(windowStartMs)}.`);
 
-  // Coverage: from 00:00 UTC of the first date present in all four files (the 7-day files start on a UTC date).
+  // Coverage: from 00:00 UTC of the first date present in all the files (the 7-day files start on a UTC date).
   const coverageStartMs = Math.floor(Math.max(...results.map((r) => r.earliestMs)) / DAY_MS) * DAY_MS;
   const firstFullDate = isoSeconds(coverageStartMs + DAY_MS).slice(0, 10);
 
@@ -893,7 +899,7 @@ export async function buildFireSnapshot({
 
   const base = {
     about:
-      'ASEAN Watch fire snapshot written by scripts/refresh-fires.mjs from the four NASA FIRMS 7-day South East Asia CSVs. ' +
+      'ASEAN Watch fire snapshot written by scripts/refresh-fires.mjs from the NASA FIRMS 7-day South East Asia CSVs (VIIRS on NOAA-20 and NOAA-21, and MODIS). ' +
       'MEASURED satellite detections only (VIIRS confidence nominal or high, MODIS confidence 50 or more). Fire radiative power ' +
       '(FRP, MW) is a proxy for fire intensity, not emissions; CAMS GFAS (Fire Emissions Watch) converts FRP to emissions. ' +
       'No detections in a cell does not mean no fire: cloud, smoke and overpass timing hide fires.',
@@ -904,10 +910,11 @@ export async function buildFireSnapshot({
     window: { start: isoSeconds(windowStartMs), end: reference },
     coverageStart: isoSeconds(coverageStartMs),
     coverageNote:
-      'The files cover from 00:00 UTC of the first date present in all four. A period that starts earlier can miss the tail of one night pass; ' +
+      'The files cover from 00:00 UTC of the first date present in all of them. A period that starts earlier can miss the tail of one night pass; ' +
       'the first date is also left out of the complete-day history in case it is partial.',
     latestDetection: isoSeconds(latestMs),
     laggingSensors: lagging,
+    retiredSensors: RETIRED_SENSORS,
     filters: {
       viirs: 'confidence nominal or high',
       modis: `confidence ${MODIS_MIN_CONFIDENCE} or more`,
@@ -927,10 +934,10 @@ export async function buildFireSnapshot({
         `strongest cells into pieces of at most ${2 * SPLIT_RADIUS_CELLS + 1} × ${2 * SPLIT_RADIUS_CELLS + 1} cells ` +
         `(about ${(2 * SPLIT_RADIUS_CELLS + 1) * BASE_CELL}°); ranked by summed FRP. Period series cover the ` +
         'cluster cells plus their unclaimed neighbours. Names come from the nearest regency, district or province centre: approximate.',
-      frp: 'Summed FRP adds every confident detection from every sensor and overpass, so one fire seen by four sensors counts four times. It is an index of fire activity, not an instantaneous total or emissions.',
+      frp: 'Summed FRP adds every confident detection from every sensor and overpass, so one fire seen by three sensors counts three times. It is an index of fire activity, not an instantaneous total or emissions.',
       reference:
         'Periods count back from the reference time: the latest moment every current sensor has delivered (one minute after the ' +
-        'oldest "latest detection" among the four files), not the retrieval time, so the last 24 h are not short of a late pass. ' +
+        'oldest "latest detection" among the files), not the retrieval time, so the last 24 h are not short of a late pass. ' +
         `A sensor more than ${LAGGING_SENSOR_H} h behind the freshest is listed in laggingSensors and does not hold the reference back.`,
       history: `Complete UTC days (ended by the reference time, after each file's first date), carried forward from earlier snapshots, at most ${HISTORY_MAX_DAYS} days.`,
     },
