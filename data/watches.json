@@ -14,8 +14,8 @@
     },
     "dataMode": "historical",
     "scenarioWindow": {
-      "start": "2026-10-23T00:00:00Z",
-      "end": "2026-10-29T20:10:15Z"
+      "start": "2026-11-30T00:00:00Z",
+      "end": "2026-12-06T10:21:23Z"
     },
     "replayable": true,
     "summary": "Watch area around Merapi's summit (Smithsonian GVP 263250). Shows real NASA FIRMS satellite hotspots and USGS and BMKG earthquakes from the data snapshot, one replay step per UTC day. There is no open numeric SO2 feed, so gas is not shown; see MOUNTS. The official volcano level comes from PVMBG (MAGMA Indonesia) and is shown separately.",
@@ -45,8 +45,8 @@
     },
     "dataMode": "historical",
     "scenarioWindow": {
-      "start": "2026-10-23T00:00:00Z",
-      "end": "2026-10-29T20:10:15Z"
+      "start": "2026-11-30T00:00:00Z",
+      "end": "2026-12-06T10:21:23Z"
     },
     "replayable": true,
     "summary": "Watch area around Semeru's summit (Smithsonian GVP 263300). Shows real NASA FIRMS satellite hotspots and USGS and BMKG earthquakes from the data snapshot, one replay step per UTC day. There is no open numeric SO2 feed, so gas is not shown; see MOUNTS. The official volcano level comes from PVMBG (MAGMA Indonesia) and is shown separately.",
@@ -76,8 +76,8 @@
     },
     "dataMode": "historical",
     "scenarioWindow": {
-      "start": "2026-10-23T00:00:00Z",
-      "end": "2026-10-29T20:10:15Z"
+      "start": "2026-11-30T00:00:00Z",
+      "end": "2026-12-06T10:21:23Z"
     },
     "replayable": true,
     "summary": "Watch area around Anak Krakatau, the active cone inside the Krakatau caldera. The Smithsonian GVP catalogues it under Krakatau (262000); the watch is centred on the GVP point for Krakatau. Shows real NASA FIRMS satellite hotspots and USGS and BMKG earthquakes from the data snapshot, one replay step per UTC day. There is no open numeric SO2 feed, so gas is not shown; see MOUNTS. The official volcano level comes from PVMBG (MAGMA Indonesia) and is shown separately.",
@@ -107,8 +107,8 @@
     },
     "dataMode": "historical",
     "scenarioWindow": {
-      "start": "2026-10-23T00:00:00Z",
-      "end": "2026-10-29T20:10:15Z"
+      "start": "2026-11-30T00:00:00Z",
+      "end": "2026-12-06T10:21:23Z"
     },
     "replayable": true,
     "summary": "Watch area around Sinabung's summit (Smithsonian GVP 261080). Shows real NASA FIRMS satellite hotspots and USGS and BMKG earthquakes from the data snapshot, one replay step per UTC day. There is no open numeric SO2 feed, so gas is not shown; see MOUNTS. The official volcano level comes from PVMBG (MAGMA Indonesia) and is shown separately.",
@@ -142,8 +142,8 @@
     },
     "dataMode": "historical",
     "scenarioWindow": {
-      "start": "2026-10-23T00:00:00Z",
-      "end": "2026-10-29T20:10:15Z"
+      "start": "2026-11-30T00:00:00Z",
+      "end": "2026-12-06T10:21:23Z"
     },
     "replayable": true,
     "summary": "Haze watch box over the Riau mainland peatlands, latitude -0.5 to 1.6 and longitude 101.0 to 103.2 (the marker is the Siak-Kampar peatlands). Shows real NASA FIRMS satellite hotspots as one daily total per sensor, from the data snapshot, one replay step per UTC day. The box stops short of the Malaysian and Singapore coasts so their heat sources are not counted. A hotspot can be a fire, a flare or other hot ground and needs contextual review.",
@@ -173,8 +173,8 @@
     },
     "dataMode": "historical",
     "scenarioWindow": {
-      "start": "2026-10-23T00:00:00Z",
-      "end": "2026-10-29T20:10:15Z"
+      "start": "2026-11-30T00:00:00Z",
+      "end": "2026-12-06T10:21:23Z"
     },
     "replayable": true,
     "summary": "Haze watch box over the Central Kalimantan peatlands around Palangka Raya, latitude -3.5 to -1.5 and longitude 113.0 to 115.0 (the marker is the box centre, south-east of Palangka Raya). The box is the study area of Usup and Hayasaka (2023), who chose it because it holds the province's major peatland, the ex-Mega Rice Project and part of Sebangau National Park, and one of Indonesia's highest hotspot densities. Shows real NASA FIRMS satellite hotspots as one daily total per sensor, from the data snapshot, one replay step per UTC day. The box also takes in the lower Barito around Banjarmasin, South Kalimantan, so hotspots there are counted too. A hotspot can be a fire, a flare or other hot ground and needs contextual review.",

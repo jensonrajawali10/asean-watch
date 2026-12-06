@@ -667,15 +667,16 @@ describe('GeoNet, NWS, GDACS and MAGMA', () => {
     expect(warnings[0].sourceUrl).toBe('https://www.gdacs.org/report.aspx?eventid=1570810&episodeid=1739237&eventtype=EQ');
   });
 
-  it('MAGMA: four bundled Level III (Siaga) records, Merapi exactly as specified', () => {
+  it('MAGMA: every bundled Level III/IV record plus the watched volcanoes at their own level, Merapi exactly as specified', () => {
     const { warnings } = magmaRecords();
-    expect(warnings.map((w) => w.areaDescription)).toEqual([
-      'Anak Krakatau - Lampung',
-      'Merapi - Daerah Istimewa Yogyakarta dan Jawa Tengah',
-      'Semeru - Jawa Timur',
-      'Sinabung - Sumatera Utara',
-    ]);
-    const merapi = warnings[1];
+    const names = warnings.map((w) => w.areaDescription);
+    // The four watched volcanoes are always recorded, whatever their level (refresh of 2026-12-06: Awu at
+    // Level III, Anak Krakatau and Sinabung down to Level II).
+    for (const watched of ['Anak Krakatau - Lampung', 'Merapi - Daerah Istimewa Yogyakarta dan Jawa Tengah', 'Semeru - Jawa Timur', 'Sinabung - Sumatera Utara']) {
+      expect(names).toContain(watched);
+    }
+    for (const w of warnings) expect(w.level).toMatch(/^Level (I{1,3}|IV) \((Normal|Waspada|Siaga|Awas)\)$/);
+    const merapi = warnings.find((w) => w.areaDescription.startsWith('Merapi'))!;
     expect(merapi).toMatchObject({
       issuer: 'PVMBG (Badan Geologi) via MAGMA Indonesia',
       issuerUrl: 'https://magma.esdm.go.id/v1/gunung-api/tingkat-aktivitas',
@@ -761,7 +762,8 @@ describe('warningsNear and ordering', () => {
   });
 
   it('matches by area coordinates too', () => {
-    const w = { ...magmaRecords().warnings[0], location: null };
+    const krakatau = magmaRecords().warnings.find((x) => x.areaDescription.startsWith('Anak Krakatau'))!;
+    const w = { ...krakatau, location: null };
     expect(warningsNear([w], -6.1009, 105.4233, 1)).toHaveLength(1);
   });
 

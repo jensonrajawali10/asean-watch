@@ -231,7 +231,7 @@ describe('buildSourceCatalogue', () => {
 
   it('lists each FIRMS sensor file with its own times', () => {
     const firms = cat.filter((e) => e.id.startsWith('firms:'));
-    expect(firms.length).toBe(4);
+    expect(firms.length).toBe(3); // NOAA-20, NOAA-21, MODIS (Suomi NPP retired by NASA on 2 Nov 2026)
     expect(firms.every((e) => e.retrievedAt === realMeta.retrievedAt && e.modeNote?.startsWith('File last modified'))).toBe(true);
   });
 });

@@ -1,7 +1,7 @@
 {
-  "capturedAt": "2026-10-27T07:10:15Z",
+  "capturedAt": "2026-12-06T10:13:57Z",
   "source": "NEA real-time weather and air quality via data.gov.sg: https://api-open.data.gov.sg/v2/real-time/api/{wind-direction,wind-speed,psi,pm25}",
-  "licence": "Singapore Open Data Licence version 1.0 (https://data.gov.sg/open-data-licence). Contains information from Wind Direction across Singapore, Wind Speed across Singapore, Pollutant Standards Index (PSI) and PM2.5 accessed on 2026-10-27 from data.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence",
+  "licence": "Singapore Open Data Licence version 1.0 (https://data.gov.sg/open-data-licence). Contains information from Wind Direction across Singapore, Wind Speed across Singapore, Pollutant Standards Index (PSI) and PM2.5 accessed on 2026-12-06 from data.gov.sg which is made available under the terms of the Singapore Open Data Licence version 1.0 https://data.gov.sg/open-data-licence",
   "responses": {
     "windDirection": {
       "code": 0,
@@ -26,15 +26,6 @@
             }
           },
           {
-            "id": "S106",
-            "deviceId": "S106",
-            "name": "Jalan Noordin (Pulau Ubin)",
-            "location": {
-              "latitude": 1.4168,
-              "longitude": 103.9673
-            }
-          },
-          {
             "id": "S117",
             "deviceId": "S117",
             "name": "Banyan Road (Jurong Island)",
@@ -44,12 +35,12 @@
             }
           },
           {
-            "id": "S107",
-            "deviceId": "S107",
-            "name": "East Coast Park",
+            "id": "S910",
+            "deviceId": "S910",
+            "name": "S910",
             "location": {
-              "latitude": 1.3133,
-              "longitude": 103.962
+              "latitude": 1.31183,
+              "longitude": 103.95438
             }
           },
           {
@@ -172,79 +163,75 @@
         ],
         "readings": [
           {
-            "timestamp": "2026-10-27T15:04:00+08:00",
+            "timestamp": "2026-12-06T18:09:00+08:00",
             "data": [
               {
                 "stationId": "S108",
-                "value": 126
+                "value": 23
               },
               {
                 "stationId": "S109",
-                "value": 79
-              },
-              {
-                "stationId": "S106",
-                "value": 166
-              },
-              {
-                "stationId": "S117",
-                "value": 161
-              },
-              {
-                "stationId": "S107",
-                "value": 86
-              },
-              {
-                "stationId": "S104",
-                "value": 75
-              },
-              {
-                "stationId": "S115",
-                "value": 161
-              },
-              {
-                "stationId": "S116",
-                "value": 171
-              },
-              {
-                "stationId": "S102",
-                "value": 150
-              },
-              {
-                "stationId": "S60",
-                "value": 89
-              },
-              {
-                "stationId": "S50",
-                "value": 92
-              },
-              {
-                "stationId": "S44",
-                "value": 207
-              },
-              {
-                "stationId": "S43",
-                "value": 189
-              },
-              {
-                "stationId": "S23",
-                "value": 177
-              },
-              {
-                "stationId": "S06",
-                "value": 123
-              },
-              {
-                "stationId": "S111",
                 "value": 50
               },
               {
+                "stationId": "S117",
+                "value": 40
+              },
+              {
+                "stationId": "S910",
+                "value": 8
+              },
+              {
+                "stationId": "S104",
+                "value": 39
+              },
+              {
+                "stationId": "S115",
+                "value": 20
+              },
+              {
+                "stationId": "S116",
+                "value": 41
+              },
+              {
+                "stationId": "S102",
+                "value": 22
+              },
+              {
+                "stationId": "S60",
+                "value": 69
+              },
+              {
+                "stationId": "S50",
+                "value": 29
+              },
+              {
+                "stationId": "S44",
+                "value": 92
+              },
+              {
+                "stationId": "S43",
+                "value": 71
+              },
+              {
+                "stationId": "S23",
+                "value": 53
+              },
+              {
+                "stationId": "S06",
+                "value": 33
+              },
+              {
+                "stationId": "S111",
+                "value": 287
+              },
+              {
                 "stationId": "S199",
-                "value": 143
+                "value": 38
               },
               {
                 "stationId": "S121",
-                "value": 171
+                "value": 39
               }
             ]
           }
@@ -277,15 +264,6 @@
             }
           },
           {
-            "id": "S106",
-            "deviceId": "S106",
-            "name": "Jalan Noordin (Pulau Ubin)",
-            "location": {
-              "latitude": 1.4168,
-              "longitude": 103.9673
-            }
-          },
-          {
             "id": "S117",
             "deviceId": "S117",
             "name": "Banyan Road (Jurong Island)",
@@ -295,12 +273,12 @@
             }
           },
           {
-            "id": "S107",
-            "deviceId": "S107",
-            "name": "East Coast Park",
+            "id": "S910",
+            "deviceId": "S910",
+            "name": "S910",
             "location": {
-              "latitude": 1.3133,
-              "longitude": 103.962
+              "latitude": 1.31183,
+              "longitude": 103.95438
             }
           },
           {
@@ -423,79 +401,75 @@
         ],
         "readings": [
           {
-            "timestamp": "2026-10-27T15:04:00+08:00",
+            "timestamp": "2026-12-06T18:09:00+08:00",
             "data": [
               {
                 "stationId": "S108",
-                "value": 1.7
+                "value": 3.4
               },
               {
                 "stationId": "S109",
-                "value": 4.7
-              },
-              {
-                "stationId": "S106",
-                "value": 3
-              },
-              {
-                "stationId": "S117",
-                "value": 6.9
-              },
-              {
-                "stationId": "S107",
-                "value": 5.6
-              },
-              {
-                "stationId": "S104",
-                "value": 6.8
-              },
-              {
-                "stationId": "S115",
-                "value": 4.6
-              },
-              {
-                "stationId": "S116",
-                "value": 7.7
-              },
-              {
-                "stationId": "S102",
-                "value": 5.5
-              },
-              {
-                "stationId": "S60",
-                "value": 5.2
-              },
-              {
-                "stationId": "S50",
                 "value": 3.2
               },
               {
+                "stationId": "S117",
+                "value": 4
+              },
+              {
+                "stationId": "S910",
+                "value": 0.8
+              },
+              {
+                "stationId": "S104",
+                "value": 3.6
+              },
+              {
+                "stationId": "S115",
+                "value": 2
+              },
+              {
+                "stationId": "S116",
+                "value": 5
+              },
+              {
+                "stationId": "S102",
+                "value": 10.2
+              },
+              {
+                "stationId": "S60",
+                "value": 1.9
+              },
+              {
+                "stationId": "S50",
+                "value": 2.9
+              },
+              {
                 "stationId": "S44",
-                "value": 5.3
+                "value": 2.5
               },
               {
                 "stationId": "S43",
-                "value": 4.2
+                "value": 4
               },
               {
                 "stationId": "S23",
-                "value": 6.6
+                "value": 3.9
               },
               {
                 "stationId": "S06",
-                "value": 6.7
+                "value": 3.4
               },
               {
                 "stationId": "S111",
-                "value": 5.7
+                "value": 2.3
               },
               {
                 "stationId": "S199",
-                "value": 9.7
+                "value": 4.2
               },
               {
                 "stationId": "S121",
-                "value": 4.5
+                "value": 3
               }
             ]
           }
@@ -547,93 +521,93 @@
         ],
         "items": [
           {
-            "date": "2026-10-27",
-            "updatedTimestamp": "2026-10-27T15:00:38+08:00",
-            "timestamp": "2026-10-27T15:00:00+08:00",
+            "date": "2026-12-06",
+            "updatedTimestamp": "2026-12-06T18:00:44+08:00",
+            "timestamp": "2026-12-06T18:00:00+08:00",
             "readings": {
               "psi_twenty_four_hourly": {
-                "north": 63,
-                "south": 63,
-                "west": 75,
-                "east": 62,
-                "central": 64
+                "north": 44,
+                "south": 41,
+                "west": 52,
+                "east": 45,
+                "central": 53
               },
               "no2_one_hour_max": {
-                "north": 8,
-                "south": 14,
-                "west": 19,
-                "east": 9,
-                "central": 16
+                "north": 10,
+                "south": 20,
+                "west": 17,
+                "east": 8,
+                "central": 14
               },
               "pm10_twenty_four_hourly": {
-                "north": 38,
-                "south": 32,
-                "west": 47,
-                "east": 36,
-                "central": 35
+                "north": 20,
+                "south": 20,
+                "west": 31,
+                "east": 26,
+                "central": 25
               },
               "pm25_twenty_four_hourly": {
-                "north": 23,
-                "south": 23,
-                "west": 33,
-                "east": 22,
-                "central": 24
+                "north": 10,
+                "south": 10,
+                "west": 13,
+                "east": 11,
+                "central": 13
               },
               "so2_twenty_four_hourly": {
-                "north": 9,
-                "south": 7,
-                "west": 6,
-                "east": 9,
-                "central": 6
+                "north": 4,
+                "south": 2,
+                "west": 4,
+                "east": 8,
+                "central": 2
               },
               "co_eight_hour_max": {
-                "north": 1,
-                "south": 1,
-                "west": 1,
+                "north": 0,
+                "south": 0,
+                "west": 0,
                 "east": 1,
-                "central": 1
+                "central": 0
               },
               "o3_eight_hour_max": {
-                "north": 70,
-                "south": 47,
-                "west": 50,
-                "east": 47,
+                "north": 84,
+                "south": 36,
+                "west": 43,
+                "east": 42,
                 "central": 50
               },
               "co_sub_index": {
-                "north": 8,
-                "south": 8,
-                "west": 12,
-                "east": 7,
-                "central": 7
+                "north": 5,
+                "south": 2,
+                "west": 3,
+                "east": 5,
+                "central": 5
               },
               "o3_sub_index": {
-                "north": 30,
-                "south": 20,
-                "west": 21,
-                "east": 20,
+                "north": 35,
+                "south": 15,
+                "west": 18,
+                "east": 18,
                 "central": 21
               },
               "pm10_sub_index": {
-                "north": 38,
-                "south": 32,
-                "west": 47,
-                "east": 36,
-                "central": 35
+                "north": 20,
+                "south": 20,
+                "west": 31,
+                "east": 26,
+                "central": 25
               },
               "pm25_sub_index": {
-                "north": 63,
-                "south": 63,
-                "west": 75,
-                "east": 62,
-                "central": 64
+                "north": 44,
+                "south": 41,
+                "west": 52,
+                "east": 45,
+                "central": 53
               },
               "so2_sub_index": {
-                "north": 6,
-                "south": 4,
-                "west": 4,
-                "east": 6,
-                "central": 4
+                "north": 2,
+                "south": 1,
+                "west": 3,
+                "east": 5,
+                "central": 1
               }
             }
           }
@@ -683,16 +657,16 @@
         ],
         "items": [
           {
-            "date": "2026-10-27",
-            "updatedTimestamp": "2026-10-27T15:00:36+08:00",
-            "timestamp": "2026-10-27T15:00:00+08:00",
+            "date": "2026-12-06",
+            "updatedTimestamp": "2026-12-06T18:00:44+08:00",
+            "timestamp": "2026-12-06T18:00:00+08:00",
             "readings": {
               "pm25_one_hourly": {
-                "north": 52,
-                "south": 23,
-                "west": 38,
-                "east": 39,
-                "central": 32
+                "north": 3,
+                "south": 14,
+                "west": 18,
+                "east": 9,
+                "central": 15
               }
             }
           }
