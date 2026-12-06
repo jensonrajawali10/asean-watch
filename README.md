@@ -99,7 +99,7 @@ The timed script is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). The UX rules 
 
 | Layer | Source | Mode label | Role |
 |---|---|---|---|
-| Satellite hotspots | NASA FIRMS VIIRS 375 m (Suomi NPP, NOAA-20, NOAA-21) and MODIS 1 km | HISTORICAL SNAPSHOT | Evidence, category `thermal` |
+| Satellite hotspots | NASA FIRMS VIIRS 375 m (NOAA-20, NOAA-21; Suomi NPP until NASA stopped it on 2 Nov 2026) and MODIS 1 km | HISTORICAL SNAPSHOT | Evidence, category `thermal` |
 | Earthquakes | USGS ComCat; BMKG Data Terbuka and InaTEWS lists | HISTORICAL SNAPSHOT | Evidence, category `seismic` |
 | Volcano identity and summit points | Smithsonian Global Volcanism Program | Catalog | Watch-area centres |
 | Workflow state | Stated watch rules in `src/lib/watchRules.ts` | Derived | Analyst prompt, not an alert level |
@@ -121,7 +121,7 @@ The timed script is in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md). The UX rules 
 
 ## Architecture
 
-There is no database. The site is static, with a few Vercel functions that relay feeds browsers cannot call directly, and it calls no AI service. `api/ptwc.ts` proxies PTWC's feed. `api/open-meteo.ts` relays the four Open-Meteo model feeds (wind, CAMS PM2.5, summit winds, GloFAS) with the two wind levels in one request, cached at the Vercel CDN, so visitors' browsers never hit Open-Meteo's per-IP rate limit. `api/dsda.ts` relays Jakarta DSDA's floodgate XML, because browsers reject DSDA's certificate; it keeps TLS verification on, so the app shows the HISTORICAL snapshot until DSDA fixes the certificate. `api/vaac.ts` relays the Tokyo VAAC ash advisory list and the text pages it links, cached for ten minutes. `api/sg.ts` relays the five data.gov.sg feeds (NEA wind, PSI and PM2.5, PUB flood alerts), cached for a minute or two at the Vercel CDN: data.gov.sg allows only a few keyless requests a second per IP, and its 429 reached the browser as a CORS error. The UI is a full-screen MapLibre and deck.gl map (`src/components/map/`), a taskbar and workspace drawer (`src/components/shell/`) and the workspace sections (`src/components/analyst/`). Data flow:
+There is no database. The site is static, with a few Vercel functions that relay feeds browsers cannot call directly, and it calls no AI service. `api/ptwc.ts` proxies PTWC's feed. `api/open-meteo.ts` relays the four Open-Meteo model feeds (wind, CAMS PM2.5, summit winds, GloFAS) with the two wind levels in one request, cached at the Vercel CDN, so visitors' browsers never hit Open-Meteo's per-IP rate limit. `api/dsda.ts` relays Jakarta DSDA's floodgate XML, because on some networks DSDA presents a firewall certificate that browsers reject. It keeps TLS verification on: from Vercel the certificate verifies and the readings are live, and if it ever does not, the app shows the HISTORICAL snapshot with the reason. `api/vaac.ts` relays the Tokyo VAAC ash advisory list and the text pages it links, cached for ten minutes. `api/sg.ts` relays the five data.gov.sg feeds (NEA wind, PSI and PM2.5, PUB flood alerts), cached for a minute or two at the Vercel CDN: data.gov.sg allows only a few keyless requests a second per IP, and its 429 reached the browser as a CORS error. The UI is a full-screen MapLibre and deck.gl map (`src/components/map/`), a taskbar and workspace drawer (`src/components/shell/`) and the workspace sections (`src/components/analyst/`). Data flow:
 
 ```
 refresh scripts → data/real/*.json, data/watches.json (snapshot, bundled at build)
